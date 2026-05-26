@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OVERCHROMED // NEURAL TRACE v0.9.7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  </head>
+  <body>
+    <div id="boot-overlay">
+      <div id="boot-popup">
+        <div class="popup-corner tl" aria-hidden="true"><span></span></div>
+        <div class="popup-corner tr" aria-hidden="true"><span></span></div>
+        <div class="popup-corner bl" aria-hidden="true"><span></span></div>
+        <div class="popup-corner br" aria-hidden="true"><span></span></div>
+
+        <div class="popup-stripe-top"></div>
+
+        <div class="popup-top-bar">
+          <span class="alert-tag">!! ALERT</span>
+          <span class="sys-id"
+            >RIPPERDOC_SYS &nbsp;// BUILD_0.9.7-UNSTABLE</span
+          >
+          <span class="live-pulse"></span>
+        </div>
+
+        <div class="popup-logo">
+          <div class="logo-eyebrow">[ ILLEGAL NEURAL LINK DIAGNOSTIC ]</div>
+          <div class="logo-main">
+            <span class="logo-glitch-a" aria-hidden="true">OVERCHROMED</span>
+            OVERCHROMED
+            <span class="logo-glitch-b" aria-hidden="true">OVERCHROMED</span>
+          </div>
+          <div class="logo-sub-row">
+            <span class="logo-sub-line"></span>
+            <span class="logo-sub-text">UNAUTHORIZED CYBERWARE OS v0.9.7</span>
+            <span class="logo-sub-line"></span>
+          </div>
+        </div>
+
+        <div class="cp-divider">
+          <span class="cpd-notch"></span>
+          <span class="cpd-text">FIRMWARE INJECTION REQUIRED</span>
+          <span class="cpd-line"></span>
+        </div>
+
+        <div id="boot-typewriter" class="typewriter-block"></div>
+
+        <div class="cp-divider">
+          <span class="cpd-notch"></span>
+          <span class="cpd-text">SELECT OS FIRMWARE TO OVERCLOCK</span>
+          <span class="cpd-line"></span>
+        </div>
+
+        <div class="faction-grid">
+          <button
+            class="faction-btn kinetix-btn"
+            id="btn-kinetix"
+            data-faction="KINETIX_STRAY"
+          >
+            <div class="fbtn-tag">[F-01]</div>
+            <div class="fbtn-name">KINETIX_STRAY</div>
+            <div class="fbtn-role">STREET / NOMAD RIG</div>
+            <div class="fbtn-desc">
+              Fluid Sandevistan ghost rings. Long-decay traces from the sprawl's
+              fastest runners.
+            </div>
+            <div class="fbtn-colorbar kinetix-bar"></div>
+          </button>
+
+          <button
+            class="faction-btn vulkan-btn"
+            id="btn-vulkan"
+            data-faction="VULKAN_HEAVY"
+          >
+            <div class="fbtn-tag">[F-02]</div>
+            <div class="fbtn-name">VULKAN_HEAVY</div>
+            <div class="fbtn-role">MILITARY / BRUTAL RIG</div>
+            <div class="fbtn-desc">
+              Crimson diamond storm. Satellite scatter. Screen tears on
+              overclock burst.
+            </div>
+            <div class="fbtn-colorbar vulkan-bar"></div>
+          </button>
+
+          <button
+            class="faction-btn spectra-btn"
+            id="btn-spectra"
+            data-faction="SPECTRA_TACTICAL"
+          >
+            <div class="fbtn-tag">[F-03]</div>
+            <div class="fbtn-name">SPECTRA_TACTICAL</div>
+            <div class="fbtn-role">CORPO / HIGH-TECH RIG</div>
+            <div class="fbtn-desc">
+              Precision targeting reticles. Radar grid overlays. Zero tolerance
+              trace.
+            </div>
+            <div class="fbtn-colorbar spectra-bar"></div>
+          </button>
+        </div>
+
+        <div class="popup-footer">
+          <span class="footer-warn">⚠ UNAUTHORIZED ACCESS</span>
+          <span class="footer-blink">▮</span>
+          <span>PROCEED AT YOUR OWN RISK</span>
+        </div>
+
+        <div class="popup-stripe-bottom"></div>
+      </div>
+    </div>
+
+    <div id="workspace" class="hidden">
+      <div id="canvas-container"></div>
+      <div id="crt-overlay" aria-hidden="true"></div>
+
+      <div class="hud-bracket hud-tl" id="hud-topleft">
+        <div class="bracket-corner-tl"></div>
+
+        <div class="widget-row">
+          <div class="metric-widget" id="widget-fps">
+            <div class="mw-label">SYS.FPS</div>
+            <div class="mw-value" id="hud-fps">--</div>
+          </div>
+          <div class="widget-sep"></div>
+          <div class="metric-widget" id="widget-firmware">
+            <div class="mw-label">FIRMWARE</div>
+            <div class="mw-value mw-firmware" id="hud-firmware">--</div>
+          </div>
+        </div>
+
+        <div class="bracket-corner-bl"></div>
+      </div>
+
+      <div class="hud-bracket hud-tr" id="hud-topright">
+        <div class="bracket-corner-tr"></div>
+
+        <div class="synapse-widget">
+          <div class="sw-header">
+            <span class="sw-label">SYNAPSE LOAD</span>
+            <span class="sw-pct" id="synapse-pct">0%</span>
+          </div>
+          <div class="sw-track">
+            <div class="sw-fill" id="synapse-fill"></div>
+            <div class="sw-tick" style="left: 60%"></div>
+            <div class="sw-tick sw-tick-max" style="left: 99%"></div>
+          </div>
+          <div class="sw-scale">
+            <span>NOMINAL</span><span>OVERCLOCK</span><span>MELTDOWN</span>
+          </div>
+        </div>
+
+        <div id="heat-wrap" class="heat-wrap hidden">
+          <div class="heat-row">
+            <span class="heat-label">MELTDOWN IN</span>
+            <span class="heat-timer" id="heat-timer">3.0s</span>
+          </div>
+          <div class="heat-track">
+            <div class="heat-fill" id="heat-fill"></div>
+          </div>
+        </div>
+
+        <div id="cooldown-wrap" class="cooldown-wrap hidden">
+          <div class="heat-row">
+            <span class="heat-label cool">COOLING DOWN</span>
+            <span class="heat-timer cool" id="cooldown-pct">0%</span>
+          </div>
+          <div class="heat-track">
+            <div class="cooldown-fill" id="cooldown-fill"></div>
+          </div>
+        </div>
+
+        <div id="overload-warning" class="overload-warning hidden">
+          <span class="ow-icon">⚠</span>
+          <span class="ow-text"
+            >SYNAPSE OVERLOAD //
+            <span class="ow-humanity">HUMANITY_0</span></span
+          >
+        </div>
+
+        <div id="alert-log" class="alert-log">
+          <div class="alog-line">› MONITORING NEURAL LINK...</div>
+        </div>
+
+        <div class="bracket-corner-br"></div>
+      </div>
+
+      <div class="hud-bracket hud-bl" id="hud-bottomleft">
+        <div class="bracket-corner-tl2"></div>
+
+        <div class="metric-widget metric-humanity" id="widget-humanity">
+          <div class="mw-label">
+            HUMANITY
+            <span class="danger-notch" id="danger-notch"></span>
+          </div>
+          <div class="mw-value mw-big" id="hud-humanity">
+            100<span class="mw-unit">%</span>
+          </div>
+          <div class="humanity-bar-track">
+            <div class="humanity-bar-fill" id="humanity-bar"></div>
+          </div>
+        </div>
+
+        <div class="metric-widget metric-velocity" id="widget-velocity">
+          <div class="mw-label">VELOCITY</div>
+          <div class="mw-value mw-med" id="hud-velocity">0.00</div>
+        </div>
+
+        <div class="bracket-corner-br2"></div>
+      </div>
+
+      <div class="hud-bracket hud-br" id="hud-bottomright">
+        <div class="bracket-corner-tr2"></div>
+
+        <div class="panel-title">CALIBRATION</div>
+
+        <div class="csg">
+          <div class="csg-label">
+            <span>DECAY_RATE</span
+            ><span id="val-decay" class="csg-val">60%</span>
+          </div>
+          <input
+            type="range"
+            class="cyber-slider"
+            id="slider-decay"
+            min="1"
+            max="100"
+            value="60"
+          />
+          <div class="csg-ends"><span>FADE</span><span>PERSIST</span></div>
+        </div>
+
+        <div class="csg">
+          <div class="csg-label">
+            <span>SYNAPSE_DISTORTION</span
+            ><span id="val-glitch" class="csg-val">30%</span>
+          </div>
+          <input
+            type="range"
+            class="cyber-slider"
+            id="slider-glitch"
+            min="0"
+            max="100"
+            value="30"
+          />
+          <div class="csg-ends"><span>CLEAN</span><span>PSYCHOTIC</span></div>
+        </div>
+
+        <div class="csg">
+          <div class="csg-label">
+            <span>GHOST_DENSITY</span
+            ><span id="val-density" class="csg-val">50%</span>
+          </div>
+          <input
+            type="range"
+            class="cyber-slider"
+            id="slider-density"
+            min="1"
+            max="100"
+            value="50"
+          />
+          <div class="csg-ends"><span>SPARSE</span><span>DENSE</span></div>
+        </div>
+
+        <div class="csg">
+          <div class="csg-label">
+            <span>OVERCLOCK_THRESH</span
+            ><span id="val-thresh" class="csg-val">40%</span>
+          </div>
+          <input
+            type="range"
+            class="cyber-slider"
+            id="slider-thresh"
+            min="5"
+            max="100"
+            value="40"
+          />
+          <div class="csg-ends">
+            <span>SENSITIVE</span><span>HARDENED</span>
+          </div>
+        </div>
+
+        <div class="action-divider"></div>
+
+        <button class="cyber-btn purge-btn" id="btn-purge">
+          <span class="cbtn-icon">⊘</span>
+          <span class="cbtn-label">PURGE CANVAS</span>
+        </button>
+        <button class="cyber-btn hotswap-btn" id="btn-hotswap">
+          <span class="cbtn-icon">⟳</span>
+          <span class="cbtn-label">HOT-SWAP FIRMWARE</span>
+        </button>
+
+        <div class="vent-hint">
+          <span class="vent-icon" id="vent-icon">◈</span>
+          <span class="vent-text"
+            >CLICK → NEURAL VENT <span class="vent-sub">−30% LOAD</span></span
+          >
+        </div>
+
+        <div class="bracket-corner-bl2"></div>
+      </div>
+    </div>
+
+    <div id="glitch-flash"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
